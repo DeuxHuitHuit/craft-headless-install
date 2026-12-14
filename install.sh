@@ -6,8 +6,8 @@
 set -e -o pipefail
 
 PROJECT_CODE=$(basename "$(pwd)");
-INSTALLER_PHP_EXEC="ea-php84"
-DEV_SERVER="dev2.288dev.com"
+INSTALLER_PHP_EXEC="ea-php85"
+DEV_SERVER="${HOSTNAME}"
 
 echo "Welcome to Deux Huit Huit's Craft cms v5 installer"
 echo ""
@@ -564,10 +564,20 @@ cat > download-project.sh << 'BASH'
 
 set -e -o pipefail
 
-HOST="dev2@mo7.288dev.com"
-PORT="1023"
+HOST="${DEV_USER:-${USER}}@${DEV_HOSTNAME:-${HOSTNAME}}"
+PORT="${DEV_PORT}"
 PROJECT="$1"
-PHP_EXEC="ea-php84"
+PHP_EXEC="ea-php85"
+
+if [[ -z "$HOST" ]]; then
+	echo "ERROR! Please specify a host in the .env file.";
+	exit;
+fi
+
+if [[ -z "$PORT" ]]; then
+	echo "ERROR! Please specify a port in the .env file.";
+	exit;
+fi
 
 if [[ -z "$PROJECT" ]]; then
 	echo "ERROR! Please specify a project name.";
@@ -627,7 +637,7 @@ cat > deploy.sh << 'BASH'
 
 set -e -o pipefail
 
-PHP_EXEC="ea-php84"
+PHP_EXEC="ea-php85"
 CMD="$1"
 GITHUB_RUN_ID="$2"
 CRAFT_HOME="${3:-HOME}"

@@ -2,10 +2,20 @@
 
 set -e -o pipefail
 
-HOST="dev2@mo7.288dev.com"
-PORT="1023"
+HOST="${DEV_USER:-${USER}}@${DEV_HOSTNAME:-${HOSTNAME}}"
+PORT="${DEV_PORT}"
 PROJECT="$1"
-PHP_EXEC="ea-php84"
+PHP_EXEC="ea-php85"
+
+if [[ -z "$HOST" ]]; then
+	echo "ERROR! Please specify a host in the .env file.";
+	exit;
+fi
+
+if [[ -z "$PORT" ]]; then
+	echo "ERROR! Please specify a port in the .env file.";
+	exit;
+fi
 
 if [[ -z "$PROJECT" ]]; then
 	echo "ERROR! Please specify a project name.";
