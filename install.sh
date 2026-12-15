@@ -7,11 +7,12 @@ set -e -o pipefail
 
 PROJECT_CODE=$(basename "$(pwd)");
 INSTALLER_PHP_EXEC="ea-php85"
-DEV_SERVER="${HOSTNAME}"
+DEV_SERVER="${DEV_HOSTNAME:-${HOSTNAME}}"
 
 echo "Welcome to Deux Huit Huit's Craft cms v5 installer"
 echo ""
 echo "We are installing projet $PROJECT_CODE in $(pwd)";
+echo "Development server is $DEV_SERVER";
 
 ## Check if the project is already installed
 if [[ -f "craft" ]]; then
